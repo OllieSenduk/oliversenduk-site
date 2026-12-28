@@ -4,18 +4,18 @@
 :root {
   color-scheme: light;
   --bg: #fff; --ink: #09090b; --text: #3f3f46; --soft: #52525b; --faint: #71717a;
-  --line: #e4e4e7; --pill: #f4f4f5; --dark: #09090b; --dark-line: #18181b; --glow: #a1a1aa; --off: #b4524c;
+  --line: #e4e4e7; --pill: #f4f4f5; --dark: #09090b; --dark-line: #18181b; --glow: #a1a1aa;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #09090b; --ink: #fafafa; --text: #d4d4d8; --soft: #a1a1aa; --faint: #a1a1aa;
-  --line: #27272a; --pill: #27272a; --dark: #18181b; --dark-line: #27272a; --glow: #71717a; --off: #e08a84;
+  --line: #27272a; --pill: #27272a; --dark: #18181b; --dark-line: #27272a; --glow: #71717a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
     --bg: #09090b; --ink: #fafafa; --text: #d4d4d8; --soft: #a1a1aa; --faint: #a1a1aa;
-    --line: #27272a; --pill: #27272a; --dark: #18181b; --dark-line: #27272a; --glow: #71717a; --off: #e08a84;
+    --line: #27272a; --pill: #27272a; --dark: #18181b; --dark-line: #27272a; --glow: #71717a;
   }
 }
 
@@ -53,8 +53,6 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 96px }
 .card > div { min-width: 0; flex: 1 }
 .card h3 { overflow-wrap: anywhere }
 .card p, .card time { font-size: 16px; color: var(--soft) }
-.card .status { font-size: 14px; color: var(--faint) }
-.card .status.off { color: var(--off) }
 .card time { flex: none; font-variant-numeric: tabular-nums }
 .mono { display: grid; place-items: center; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600 }
 

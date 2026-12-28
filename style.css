@@ -66,6 +66,13 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 96px }
 .numbers dd { font-size: 28px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em }
 .dark .source { margin-top: 20px; font-size: 13px; line-height: 1.5; color: #a1a1aa }
 
+/* White tiles in both themes, because the logos are made for white. */
+.logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; list-style: none }
+.logos li { display: grid; place-items: center; height: 104px; padding: 0 20px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--line) }
+.logos img { width: auto; height: auto; max-width: min(100%, 128px); max-height: 48px }
+.logos img[src$="yale.svg"] { max-height: 34px }
+.also { margin-top: 16px; font-size: 16px; color: var(--soft) }
+
 .speaking { padding: 24px }
 .speaking-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px }
 .speaking h2 { font-size: 30px; line-height: 1.2; letter-spacing: -.025em; margin-bottom: 16px; text-wrap: balance }
@@ -125,6 +132,8 @@ footer { display: flex; align-items: center; justify-content: space-between; mar
   .dark { padding: 24px }
   .dark .statement { font-size: 20px }
   .numbers dl, .topics { grid-template-columns: 1fr; gap: 16px }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .logos li { height: 92px }
   .speaking { padding: 20px }
   .speaking-top { flex-direction: column; align-items: flex-start }
   .speaking h2 { font-size: 26px }

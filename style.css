@@ -79,6 +79,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 96px }
 .button { flex: none; padding: 9px 18px; border-radius: 99px; background: #fff; color: #09090b; font-size: 15px; text-decoration: none; transition: background .2s }
 .button:hover { background: #e4e4e7 }
 .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 }
+.photos:last-child { margin-bottom: 4px }
 .photos img { width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); transition: transform .3s }
 .photos img:first-child { transform: rotate(-1.2deg) }
 .photos img:last-child { transform: rotate(1.2deg); object-position: 42% 50% }

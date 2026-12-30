@@ -107,13 +107,20 @@ h1 + .lead { margin-top: 16px }
 .praise { --panel: #f4f4f5; --best: #fff; padding: 32px; border-radius: 24px; background: var(--panel) }
 :root[data-theme="dark"] .praise { --panel: #18181b; --best: #303036 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .praise { --panel: #18181b; --best: #303036 } }
-.praise h3 { margin: 40px 0 16px; font-weight: 500 }
+.praise h3 { font-weight: 500 }
+.praise details h3 { margin: 32px 0 16px }
 .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
 .praise figure { display: flex; flex-direction: column; gap: 8px; padding: 4px 20px; font-size: 16px; line-height: 1.5; color: var(--soft) }
 .praise figcaption { font-size: 14px; color: var(--soft) }
-.praise .best { justify-content: space-between; padding: 20px; border-radius: 16px; background: var(--best); color: var(--ink); font-size: 17px; box-shadow: 0 1px 3px rgba(0,0,0,.08) }
-.praise .big { padding: 24px; font-size: 22px; letter-spacing: -.015em }
-.praise .quotes + .big { margin-top: 40px }
+.praise figure h3 { font-size: 15px; color: var(--soft) }
+.praise .best figcaption { margin-top: auto }
+.praise .best { padding: 20px; border-radius: 16px; background: var(--best); color: var(--ink); font-size: 17px; box-shadow: 0 1px 3px rgba(0,0,0,.08) }
+.praise .big { margin: 16px 0; font-size: 22px; letter-spacing: -.015em }
+.praise details .best { grid-column: 1 / -1 }
+.praise summary { display: table; margin-top: 24px; list-style: none; cursor: pointer; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--glow) }
+.praise summary:hover { background: var(--best) }
+.praise summary::-webkit-details-marker { display: none }
+.praise details[open] summary span:first-child, .praise details:not([open]) summary span:last-child { display: none }
 
 .pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px }
 .pills a { padding: 6px 14px; border-radius: 99px; background: var(--pill); font-size: 16px; text-decoration: none; transition: background .2s, color .2s }
@@ -153,10 +160,12 @@ footer { display: flex; align-items: center; justify-content: space-between; mar
   h1 { font-size: 26px }
   .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px }
   .praise { padding: 24px 16px }
-  .praise h2, .praise .note, .praise h3 { padding: 0 4px }
+  .praise h2, .praise .note, .praise details h3 { padding: 0 4px }
   .praise figure { padding: 4px }
   .praise .best { padding: 16px }
   .praise .big { font-size: 19px }
+  .quotes { grid-template-columns: minmax(0, 1fr) }
+  .quotes { grid-template-columns: minmax(0, 1fr) }
   .quotes { grid-template-columns: minmax(0, 1fr) }
   .quotes { grid-template-columns: minmax(0, 1fr) }
   .card p, .card time { font-size: 15px }

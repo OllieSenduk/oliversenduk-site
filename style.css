@@ -103,15 +103,17 @@ h1 + .lead { margin-top: 16px }
 .rows dt { font-weight: 500; line-height: 1.5 }
 .rows dd { color: var(--text) }
 
-/* What students said. One big quote, then a few per skill. */
-.praise .big { margin-bottom: 32px }
-.praise .rows + .big { margin: 32px 0 0 }
-.praise .big blockquote { font-size: 24px; line-height: 1.5; letter-spacing: -.015em; text-wrap: pretty }
-.praise .rows h3 { font-weight: 500; line-height: 1.5 }
-.praise blockquote { color: var(--text) }
-.praise .big blockquote { color: var(--ink) }
-.praise figcaption { margin-top: 6px; font-size: 15px; color: var(--faint) }
-.quotes { display: grid; gap: 20px }
+/* What students said, per skill. The best ones sit on white cards, the good ones on the panel itself. */
+.praise { --panel: #f4f4f5; --best: #fff; padding: 32px; border-radius: 24px; background: var(--panel) }
+:root[data-theme="dark"] .praise { --panel: #18181b; --best: #303036 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .praise { --panel: #18181b; --best: #303036 } }
+.praise h3 { margin: 40px 0 16px; font-weight: 500 }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.praise figure { display: flex; flex-direction: column; gap: 8px; padding: 4px 20px; font-size: 16px; line-height: 1.5; color: var(--soft) }
+.praise figcaption { font-size: 14px; color: var(--soft) }
+.praise .best { justify-content: space-between; padding: 20px; border-radius: 16px; background: var(--best); color: var(--ink); font-size: 17px; box-shadow: 0 1px 3px rgba(0,0,0,.08) }
+.praise .big { padding: 24px; font-size: 22px; letter-spacing: -.015em }
+.praise .quotes + .big { margin-top: 40px }
 
 .pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px }
 .pills a { padding: 6px 14px; border-radius: 99px; background: var(--pill); font-size: 16px; text-decoration: none; transition: background .2s, color .2s }
@@ -150,8 +152,13 @@ footer { display: flex; align-items: center; justify-content: space-between; mar
   .photos { grid-template-columns: 1fr }
   h1 { font-size: 26px }
   .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px }
-  .praise .big blockquote { font-size: 20px }
-  .praise .rows > div { gap: 12px }
+  .praise { padding: 24px 16px }
+  .praise h2, .praise .note, .praise h3 { padding: 0 4px }
+  .praise figure { padding: 4px }
+  .praise .best { padding: 16px }
+  .praise .big { font-size: 19px }
+  .quotes { grid-template-columns: minmax(0, 1fr) }
+  .quotes { grid-template-columns: minmax(0, 1fr) }
   .card p, .card time { font-size: 15px }
   .card:has(time) { flex-wrap: wrap }
   .card time { width: 100%; padding-left: 48px; margin-top: -12px; color: var(--faint) }
